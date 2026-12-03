@@ -20,6 +20,11 @@ import AlertHistoryPanel, { useSoundAlerts } from './components/AlertHistory'
 import DateFilter from './components/DateFilter'
 import AdvancedFeatures from './components/AdvancedFeatures'
 
+// ── INTEGRATED FEATURES: Auto Pilot · SMS · Email ─────────────────────────────
+import { useSMSAlerts } from './features/sms/useSMSAlerts'
+import IncidentCommander from './features/autopilot/IncidentCommander'
+// ─────────────────────────────────────────────────────────────────────────────
+
 export default function App() {
   const [user, setUser] = useState(null)
   const [role, setRole] = useState('owner')
@@ -70,6 +75,22 @@ export default function App() {
 
   const { metrics, alerts, stressScore, history, loading, resolveAlert, dataSource, changedKeys, demoSnapshot, demoStressSnapshot } = useRealtimeData(scenario, manualData)
   const { soundEnabled, setSoundEnabled, dispatched, setDispatched } = useSoundAlerts(alerts)
+
+  // ── INTEGRATED: SMS + Email hook ──────────────────────────────────────────
+  const { sendManualSMS, sendEmailReport } = useSMSAlerts({
+    stressScore,
+    metrics,
+    enabled: true,  // set to false to disable SMS/Email without removing code
+  })
+
+  // ── INTEGRATED: Auto Pilot state + trigger ────────────────────────────────
+  const [autoPilot, setAutoPilot] = useState(false)
+  useEffect(() => {
+    if ((stressScore?.overall ?? 0) > 85 && !autoPilot) {
+      setAutoPilot(true)
+    }
+  }, [stressScore])
+  // ─────────────────────────────────────────────────────────────────────────
   const { label: stressLabel, color: stressColor } = getStressLabel(stressScore?.overall ?? null)
   const crisisCount = alerts.filter(a => a.type === 'crisis').length
 
@@ -289,6 +310,19 @@ if (!user) {
         />
       )}
 
+      {/* ── INTEGRATED: Auto Pilot overlay ──────────────────────────────── */}
+      {autoPilot && (
+        <IncidentCommander
+          metrics={metrics}
+          stressScore={stressScore}
+          alerts={alerts}
+          theme={theme}
+          sendManualSMS={sendManualSMS}
+          onExit={() => setAutoPilot(false)}
+        />
+      )}
+      {/* ─────────────────────────────────────────────────────────────────── */}
+
       {/* ── HEADER ─────────────────────────────────────────────────── */}
       <header
         className="border-b sticky top-0 z-40 backdrop-blur-sm transition-colors duration-300"
@@ -388,18 +422,6 @@ if (!user) {
             {/* Date Filter */}
             <DateFilter value={dateFilter} onChange={setDateFilter} theme={theme} />
 
-            {/* Alert History + Sound toggle */}
-            <AlertHistoryPanel
-              dispatched={dispatched}
-              setDispatched={setDispatched}
-              theme={theme}
-              soundEnabled={soundEnabled}
-              setSoundEnabled={setSoundEnabled}
-            />
-
-            {/* Date Filter */}
-            <DateFilter value={dateFilter} onChange={setDateFilter} theme={theme} />
-
             {/* Advanced Features */}
             <button
               onClick={() => setShowAdvanced(true)}
@@ -410,6 +432,27 @@ if (!user) {
               <Activity size={12} />
               <span className="hidden sm:inline">Advanced</span>
             </button>
+
+            {/* ── INTEGRATED: Email Report + SMS Alert buttons ────────── */}
+            <button
+              onClick={() => sendEmailReport('report', alerts)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border transition-all hover:border-cyan-500/50 hover:text-cyan-400"
+              style={{ background: surface, borderColor: borderCol, color: textMuted }}
+              title="Send Email Report"
+            >
+              <span>📧</span>
+              <span className="hidden sm:inline">Email</span>
+            </button>
+            <button
+              onClick={() => sendManualSMS(`Horizon Manual Report — Stress: ${stressScore?.overall}/100 — ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border transition-all hover:border-cyan-500/50 hover:text-cyan-400"
+              style={{ background: surface, borderColor: borderCol, color: textMuted }}
+              title="Send SMS Alert"
+            >
+              <span>📱</span>
+              <span className="hidden sm:inline">SMS</span>
+            </button>
+            {/* ─────────────────────────────────────────────────────────── */}
 
             {/* PDF Download Button */}
             <button
@@ -460,6 +503,26 @@ if (!user) {
                 </span>
               )}
             </button>
+
+            {/* ── INTEGRATED: Auto Pilot button ────────────────────────── */}
+            <button
+              onClick={() => setAutoPilot(true)}
+              className={`flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-mono border transition-all ${
+                stressScore?.overall > 85
+                  ? 'bg-orange-500/20 text-orange-400 border-orange-500/50 animate-pulse'
+                  : 'hover:border-orange-500/50 hover:text-orange-400'
+              }`}
+              style={
+                stressScore?.overall <= 85
+                  ? { background: surface, borderColor: borderCol, color: textMuted }
+                  : {}
+              }
+              title="Auto Pilot — AI Incident Commander"
+            >
+              <span>🤖</span>
+              <span className="hidden lg:inline">Auto Pilot</span>
+            </button>
+            {/* ─────────────────────────────────────────────────────────── */}
 
             {/* Dark / Light mode toggle */}
             <button

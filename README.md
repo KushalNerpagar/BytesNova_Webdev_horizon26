@@ -5,7 +5,10 @@
 A real-time business operations dashboard that computes a **Business Stress Score (BSS)** across four key verticals  Sales, Inventory, Support, and Cash Flow  giving SMB owners and operations managers a single unified view of their business health.
 
 ---
+Web App Has been deployed on vercel . Here is the link :-
+https://bytes-nova-webdev-horizon26.vercel.app/
 
+---
 ##  Screenshots
 
 > **Replace the placeholders below with your actual screenshots.**
@@ -61,28 +64,28 @@ A real-time business operations dashboard that computes a **Business Stress Scor
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                        Browser (React)                       │
+│                        Browser (React)                      │
 │                                                             │
-│  ┌──────────┐    ┌─────────────────────────────────────┐   │
-│  │ LoginPage│    │           App.jsx (Root)             │   │
-│  │          │    │  ┌─────────────┐  ┌──────────────┐  │   │
-│  │ Auth flow│    │  │   Header    │  │  Sub-nav bar │  │   │
-│  └──────────┘    │  │  Stress BSS │  │  Role switch │  │   │
-│                  │  │  Scenario   │  │  Mobile nav  │  │   │
-│                  │  │  War Room   │  └──────────────┘  │   │
-│                  │  │  PDF Export │                     │   │
-│                  │  └─────────────┘                     │   │
-│                  │                                       │   │
-│                  │  ┌──────────────┐ ┌───────────────┐  │   │
-│                  │  │OwnerDashboard│ │  OpsDashboard │  │   │
-│                  │  │              │ │               │  │   │
-│                  │  │ StressGauge  │ │ ProgressRings │  │   │
-│                  │  │ MetricCards  │ │ MetricCards   │  │   │
-│                  │  │ TrendChart   │ │ TrendChart    │  │   │
-│                  │  │ AlertPanel   │ │ AlertPanel    │  │   │
-│                  │  │ SummaryCards │ │ DetailTables  │  │   │
-│                  │  └──────────────┘ └───────────────┘  │   │
-│                  └─────────────────────────────────────┘   │
+│  ┌──────────┐    ┌─────────────────────────────────────┐    │
+│  │ LoginPage│    │           App.jsx (Root)            │    │
+│  │          │    │  ┌─────────────┐  ┌──────────────┐  │    │
+│  │ Auth flow│    │  │   Header    │  │  Sub-nav bar │  │    │
+│  └──────────┘    │  │  Stress BSS │  │  Role switch │  │    │
+│                  │  │  Scenario   │  │  Mobile nav  │  │    │
+│                  │  │  War Room   │  └──────────────┘  │    │
+│                  │  │  PDF Export │                    │    │
+│                  │  └─────────────┘                    │    │
+│                  │                                     │    │
+│                  │  ┌──────────────┐ ┌───────────────┐ │    │
+│                  │  │OwnerDashboard│ │  OpsDashboard │ │    │
+│                  │  │              │ │               │ │    │
+│                  │  │ StressGauge  │ │ ProgressRings │ │    │
+│                  │  │ MetricCards  │ │ MetricCards   │ │    │
+│                  │  │ TrendChart   │ │ TrendChart    │ │    │
+│                  │  │ AlertPanel   │ │ AlertPanel    │ │    │
+│                  │  │ SummaryCards │ │ DetailTables  │ │    │
+│                  │  └──────────────┘ └───────────────┘ │    │
+│                  └─────────────────────────────────────┘    │
 └─────────────────────────────────────────────────────────────┘
           │                              │
           │ useRealtimeData hook         │
